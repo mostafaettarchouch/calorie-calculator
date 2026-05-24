@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -57,6 +58,60 @@ class MyHomePage extends StatefulWidget {
 class _MyHomePageState extends State<MyHomePage> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold();
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: const Color.fromARGB(255, 255, 255, 255),
+        title: Column(
+          mainAxisAlignment: .center,
+          children: [
+            Text(
+              "Calculateur de Calories",
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: .bold,
+                color: Colors.black,
+              ),
+            ),
+            Text(
+              "Calculez facilment les valeurs nutritionnelles et les calories",
+              style: TextStyle(color: Colors.blueGrey, fontSize: 7),
+            ),
+          ],
+        ),
+        leading: Icon(Icons.info_outline, color: Colors.green),
+        actions: [Icon(Icons.home_outlined, color: Colors.green)],
+      ),
+      body: Container(
+        color: Colors.white,
+        padding: EdgeInsets.symmetric(horizontal: 5),
+        child: Column(
+          mainAxisAlignment: .center,
+          crossAxisAlignment: .center,
+          children: [
+            Card(
+              color: Colors.white,
+
+              child: Column(
+                children: [
+                  Text("Nom du produit alimentaire"),
+                  TextField(
+                    decoration: InputDecoration(
+                      label: Text("Nom de Produit"),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: .circular(10),
+                        borderSide: BorderSide(
+                          color: Colors.blueGrey,
+                          width: 1,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
